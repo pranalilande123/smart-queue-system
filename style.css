@@ -1,0 +1,223 @@
+:root {
+    --bg-start: #f8f3ea;
+    --bg-end: #e2f1ff;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-main: #1a1b1f;
+    --text-soft: #545a6b;
+    --primary: #ff6a3d;
+    --primary-hover: #e5562c;
+    --secondary: #0f3554;
+    --secondary-hover: #122f44;
+    --success: #1b7d59;
+    --border: rgba(26, 27, 31, 0.08);
+    --error: #c73a2e;
+    --shadow: 0 26px 70px rgba(20, 24, 38, 0.18);
+    --accent-glow: rgba(255, 106, 61, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Playfair Display", "Georgia", serif;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255, 106, 61, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(15, 53, 84, 0.2), transparent 38%),
+        radial-gradient(circle at 30% 85%, rgba(251, 197, 49, 0.15), transparent 45%),
+        linear-gradient(140deg, var(--bg-start), var(--bg-end));
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(0);
+}
+
+body::before {
+    top: -120px;
+    left: -120px;
+    background: rgba(255, 106, 61, 0.18);
+}
+
+body::after {
+    bottom: -140px;
+    right: -140px;
+    background: rgba(15, 53, 84, 0.2);
+}
+
+.page-wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 30px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    animation: floatIn 0.8s ease;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    margin-top: 0;
+    margin-bottom: 22px;
+    color: var(--text-soft);
+    font-family: "Montserrat", "Trebuchet MS", sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.6px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-family: "Montserrat", "Trebuchet MS", sans-serif;
+    letter-spacing: 0.4px;
+}
+
+input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-family: "Montserrat", "Trebuchet MS", sans-serif;
+    outline: none;
+    background: rgba(255, 255, 255, 0.85);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 6px var(--accent-glow);
+    transform: translateY(-1px);
+}
+
+.error-text {
+    min-height: 22px;
+    margin: 10px 0 6px;
+    text-align: left;
+    color: var(--error);
+    font-size: 0.92rem;
+    font-family: "Montserrat", "Trebuchet MS", sans-serif;
+}
+
+.service-grid {
+    display: grid;
+    gap: 12px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: "Montserrat", "Trebuchet MS", sans-serif;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.01);
+}
+
+.primary-btn {
+    background-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(255, 106, 61, 0.35);
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.secondary-btn {
+    margin-top: 8px;
+    background-color: var(--secondary);
+    color: #fff;
+}
+
+.secondary-btn:hover {
+    background-color: var(--secondary-hover);
+}
+
+.token-box {
+    margin: 16px 0 20px;
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(140deg, rgba(255, 106, 61, 0.15), rgba(255, 255, 255, 0.95));
+    border: 1px solid rgba(255, 106, 61, 0.25);
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.meta {
+    margin: 8px 0;
+    color: var(--text-soft);
+    font-family: "Montserrat", "Trebuchet MS", sans-serif;
+}
+
+.status {
+    margin: 16px 0;
+    color: var(--success);
+    font-weight: 700;
+    font-family: "Montserrat", "Trebuchet MS", sans-serif;
+}
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 520px) {
+    .card {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .token-box {
+        font-size: 1.7rem;
+    }
+}

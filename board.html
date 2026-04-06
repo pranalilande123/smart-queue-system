@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Display Board</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .board-container {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .board-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 16px 38px rgba(23, 32, 51, 0.15);
+            padding: 30px;
+        }
+        .service-title {
+            font-size: 1.4rem;
+            color: var(--text-soft);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .current-token {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            background: linear-gradient(135deg, #ecf3ff, #f4f8ff);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+        .header-title {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="board-container">
+        <h1 class="header-title">Smart Queue Display Board</h1>
+        <p class="subtitle">Currently Serving</p>
+
+        <div class="grid">
+            <div class="board-card">
+                <div class="service-title">Fees</div>
+                <div class="current-token" id="feesCurrent">--</div>
+            </div>
+            <div class="board-card">
+                <div class="service-title">Bonafide</div>
+                <div class="current-token" id="bonafideCurrent">--</div>
+            </div>
+            <div class="board-card">
+                <div class="service-title">ID Card</div>
+                <div class="current-token" id="idCardCurrent">--</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var serviceCodeMap = {
+            "Fees": "FEES",
+            "Bonafide": "BONA",
+            "ID Card": "ID"
+        };
+
+        var serviceBaseNumberMap = {
+            "Fees": 1000,
+            "Bonafide": 2000,
+            "ID Card": 3000
+        };
+
+        function updateBoard() {
+            var latestTokens = JSON.parse(localStorage.getItem("latestTokens") || "{}");
+            
+            updateServiceCard("Fees", "feesCurrent", latestTokens["Fees"]);
+            updateServiceCard("Bonafide", "bonafideCurrent", latestTokens["Bonafide"]);
+            updateServiceCard("ID Card", "idCardCurrent", latestTokens["ID Card"]);
+        }
+
+        function updateServiceCard(serviceName, elementId, latestToken) {
+            var element = document.getElementById(elementId);
+            if (!latestToken) {
+                element.textContent = "Waiting";
+            } else {
+                element.textContent = "Token " + latestToken;
+            }
+        }
+
+        // Update the board initially and every 3 seconds
+        updateBoard();
+        setInterval(updateBoard, 3000);
+    </script>
+</body>
+</html>

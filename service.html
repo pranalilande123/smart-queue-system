@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Service</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="card">
+            <h1>Select Service</h1>
+            <p id="welcome" class="subtitle"></p>
+
+            <div class="service-grid">
+                <button class="primary-btn" data-service="Fees">Fees</button>
+                <button class="primary-btn" data-service="Bonafide">Bonafide</button>
+                <button class="primary-btn" data-service="ID Card">ID Card</button>
+            </div>
+            
+            <button onclick="localStorage.removeItem('studentName'); localStorage.removeItem('selectedService'); sessionStorage.removeItem('loggedIn'); window.location.href='index.html';" class="secondary-btn" style="width: 100%; margin-top: 20px; color: var(--error);">Logout (New Student)</button>
+        </div>
+    </div>
+
+    <script>
+        var studentName = localStorage.getItem("studentName");
+        var isLoggedIn = sessionStorage.getItem("loggedIn");
+
+        if (!studentName || isLoggedIn !== "true") {
+            window.location.href = "index.html";
+        } else {
+            document.getElementById("welcome").textContent = "Welcome, " + studentName;
+        }
+
+        var buttons = document.querySelectorAll("[data-service]");
+        buttons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var selectedService = btn.getAttribute("data-service");
+                localStorage.setItem("selectedService", selectedService);
+                window.location.href = "token.html";
+            });
+        });
+    </script>
+</body>
+</html>

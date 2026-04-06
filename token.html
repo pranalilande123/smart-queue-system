@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Token</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="card">
+            <h1>Queue Token</h1>
+            <p id="studentInfo" class="subtitle"></p>
+            <p id="serviceInfo" class="meta"></p>
+
+            <div class="token-box" id="tokenNo">--</div>
+
+            <p id="currentToken" class="meta"></p>
+            <p id="waitTime" class="meta"></p>
+
+            <p class="status">Please wait for your turn.</p>
+
+            <button class="secondary-btn" id="backBtn">Choose Another Service</button>
+        </div>
+    </div>
+
+    <script>
+        var studentName = localStorage.getItem("studentName");
+        var selectedService = localStorage.getItem("selectedService");
+
+        if (!studentName) {
+            window.location.href = "index.html";
+        }
+
+        if (!selectedService) {
+            window.location.href = "service.html";
+        }
+
+        var serviceCounters = JSON.parse(localStorage.getItem("serviceCounters") || "{}");
+        var userTokens = JSON.parse(localStorage.getItem("userServiceTokens") || "{}");
+
+        var tokenKey = studentName + "::" + selectedService;
+        var tokenNumber;
+        var isNewToken = false;
+
+        var serviceRanges = {
+            "Fees": { min: 1, max: 199 },
+            "Bonafide": { min: 200, max: 399 },
+            "ID Card": { min: 400, max: 599 }
+        };
+
+        if (userTokens[tokenKey]) {
+            tokenNumber = userTokens[tokenKey];
+
+            var existingRange = serviceRanges[selectedService] || { min: 1, max: 500 };
+            if (tokenNumber < existingRange.min || tokenNumber > existingRange.max) {
+                tokenNumber = null;
+            }
+        }
+
+        if (!tokenNumber) {
+            var range = serviceRanges[selectedService] || { min: 1, max: 500 };
+            var span = range.max - range.min + 1;
+
+            // Generate a random number in the service-specific range
+            do {
+                tokenNumber = Math.floor(Math.random() * span) + range.min;
+            } while (Object.values(userTokens).includes(tokenNumber));
+
+            userTokens[tokenKey] = tokenNumber;
+            localStorage.setItem("userServiceTokens", JSON.stringify(userTokens));
+            isNewToken = true;
+
+            // Save the newly generated token so it appears on the Display Board
+            var latestTokens = JSON.parse(localStorage.getItem("latestTokens") || "{}");
+            latestTokens[selectedService] = tokenNumber;
+            localStorage.setItem("latestTokens", JSON.stringify(latestTokens));
+        }
+
+        // Simulate wait time realistically for random tokens
+        var estimatedMinutes = isNewToken ? Math.floor(Math.random() * 15) + 5 : "Turn approaching!";
+        var waitText = typeof estimatedMinutes === "number" ? "Estimated Waiting Time: " + estimatedMinutes + " mins" : estimatedMinutes;
+
+        document.getElementById("studentInfo").textContent = "Student: " + studentName;
+        document.getElementById("serviceInfo").textContent = "Service: " + selectedService;
+        document.getElementById("tokenNo").textContent = tokenNumber;
+        document.getElementById("currentToken").textContent = "Permanent Token for " + selectedService;
+        document.getElementById("waitTime").textContent = waitText;
+
+        document.getElementById("backBtn").addEventListener("click", function () {
+            window.location.href = "service.html";
+        });
+    </script>
+</body>
+</html>
